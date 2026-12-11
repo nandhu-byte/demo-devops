@@ -49,11 +49,18 @@ jobs:
       contents: read
       security-events: write
 
+        
+    strategy:
+      fail-fast: false
+      matrix:
+      # Specify the languages you want to analyze
+        language: ['javascript-typescript']
+
     steps:
       # 1. Checkout repository
       - name: Checkout repository
         uses: actions/checkout@v4
-
+            
       # 2. Initialize CodeQL
       - name: Initialize CodeQL
         uses: github/codeql-action/init@v3
