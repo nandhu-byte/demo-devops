@@ -32,14 +32,20 @@ jobs:
       # 3. Install dependencies
       - name: Install dependencies
         run: npm ci
-
+        
+  tests: 
       # 4. Run tests
-      - name: Run tests
-        run: npm test
-
+    name: Run tests
+    runs-on: ubuntu-slim
+    steps:
+       - run: npm test
+        
+  run:
       # 5. Run application
-      - name: Run application
-        run: npm start
+    name: Run application
+    runs-on: ubuntu-slim
+    steps:
+        - run: npm start
 
   codeql:
     name: CodeQL Security Analysis
