@@ -33,11 +33,14 @@ jobs:
       - name: Install dependencies
         run: npm ci
         
-  tests: 
+  tests:
+    
       # 4. Run tests
     name: Run tests
     runs-on: ubuntu-slim
+    
     steps:
+       - uses: actions/checkout@v4
        - run: npm test
         
   run:
@@ -45,6 +48,7 @@ jobs:
     name: Run application
     runs-on: ubuntu-slim
     steps:
+        - uses: actions/checkout@v4
         - run: npm start
 
   codeql:
