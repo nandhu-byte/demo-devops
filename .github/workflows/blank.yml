@@ -34,7 +34,7 @@ jobs:
     
     steps:
        - uses: actions/checkout@v4
-       - run: echo "run test"
+       - run: npm ci
         
   run:
       # 5. Run application
