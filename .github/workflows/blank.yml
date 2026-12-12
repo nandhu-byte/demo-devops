@@ -14,8 +14,8 @@ permissions:
 
 jobs:
   build:
-    name: Build and Test
-    runs-on: ubuntu-latest
+    name: Build
+    runs-on: self-hosted
 
     steps:
       # 1. Checkout repository
@@ -30,7 +30,7 @@ jobs:
     
       # 4. Run tests
     name: Run tests
-    runs-on: ubuntu-latest
+    runs-on: self-hosted
     
     steps:
        - uses: actions/checkout@v4
@@ -39,14 +39,14 @@ jobs:
   run:
       # 5. Run application
     name: Run application
-    runs-on: ubuntu-latest
+    runs-on: self-hosted
     steps:
         - uses: actions/checkout@v4
         - run: echo "run app"
 
   codeql:
     name: CodeQL Security Analysis
-    runs-on: ubuntu-latest
+    runs-on: self-hosted
 
     permissions:
       contents: read
